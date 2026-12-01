@@ -1,5 +1,7 @@
 # Pond Guard: Bird and Wildlife Detection for a Fish Pond
 
+> Camera system that watches a fish pond and raises an alarm when herons and other predators arrive.
+
 A camera system that watches a pond and raises an alert when birds such as **herons**, or other animals such as **cats and nutria**, enter a marked zone around the water. It runs a custom-trained **YOLOv8** model, applies zone and dwell-time rules to cut false alarms, records a clip of every event, and can fire a GPIO output (for a deterrent such as a sprinkler or buzzer) on a Raspberry Pi.
 
 Everything is managed from a browser dashboard: live view, a polygon zone editor, config editing, and an event list where each detection can be marked correct or wrong for later retraining.
@@ -9,9 +11,30 @@ Everything is managed from a browser dashboard: live view, a polygon zone editor
   <br/><i>Web dashboard: live detection with the zone overlay, confidence control and FPS counter</i>
 </p>
 
+**Contents:** [At a glance](#at-a-glance) · [Technical overview](#technical-overview) · [Getting started](#getting-started)
+
 ---
 
-## How it works
+## At a glance
+
+**What it is.** A YOLOv8 camera system that detects birds such as herons, and animals such as cats and nutria, entering a marked zone around a pond. It records each event, can trigger a deterrent through GPIO, and is run from a web dashboard.
+
+**Why it matters.** Herons and other predators can empty a fish pond quickly. Zone and dwell-time rules make the alarm fire only when an animal actually stays at the water.
+
+**Highlights**
+
+- Custom-trained YOLOv8 detector for heron, cat, nutria and person
+- Polygon zone editor drawn on the live feed, plus dwell-time filtering
+- Event clips, thumbnails and correct / wrong feedback for retraining
+- GPIO deterrent output and MQTT publishing
+
+**Stack:** Python, YOLOv8, OpenCV, Flask, SQLite, Shapely, MQTT, Raspberry Pi
+
+---
+
+## Technical overview
+
+### How it works
 
 ```mermaid
 flowchart LR
@@ -37,9 +60,7 @@ flowchart LR
 
 The detector also includes single-view height estimation (vanishing point plus a reference box), used to tell people apart by size.
 
----
-
-## Features
+### Features
 
 - Custom YOLOv8 detector with adjustable confidence from the dashboard
 - Polygon zone (ROI) editor drawn directly on the live feed
@@ -54,9 +75,7 @@ The detector also includes single-view height estimation (vanishing point plus a
   <img src="docs/dashboard.jpg" width="800" alt="Dashboard screenshot"/>
 </p>
 
----
-
-## Project structure
+### Project structure
 
 ```
 pond-project/
@@ -77,9 +96,15 @@ pond-project/
 └── docs/                   # Demo video and screenshots
 ```
 
+### Tech stack
+
+Python · YOLOv8 (Ultralytics) · PyTorch · OpenCV · Flask · SQLite · Shapely · MQTT (paho) · Raspberry Pi GPIO
+
 ---
 
-## Run it
+## Getting started
+
+### Run it
 
 ```bash
 pip install -r requirements.txt
@@ -89,9 +114,3 @@ python src/app.py
 Open http://127.0.0.1:5000, draw the pond zone in **ROI Editor**, then press **Start Detection**.
 
 Settings such as the camera index, confidence, dwell time and GPIO pin live in `config/config.yaml` and can be edited from the **Config Editor** page.
-
----
-
-## Tech stack
-
-Python · YOLOv8 (Ultralytics) · PyTorch · OpenCV · Flask · SQLite · Shapely · MQTT (paho) · Raspberry Pi GPIO
