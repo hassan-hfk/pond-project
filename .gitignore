@@ -25,3 +25,9 @@ Thumbs.db
 
 # Backup
 backup_before_migration/
+
+# Generated at runtime
+data/recordings/
+thumbnails/
+web/static/thumbnails/
+*.db
